@@ -12,6 +12,7 @@ namespace humhub\modules\banner\models;
 use humhub\components\SettingsManager;
 use Yii;
 use yii\base\Model;
+use yii\helpers\HtmlPurifier;
 
 class Configuration extends Model
 {
@@ -70,12 +71,14 @@ class Configuration extends Model
             return false;
         }
 
+        // Only system administrators can add scripts, styles and event handlers.
+        // A content that has not been modified is left as is, so that saving another setting does not alter what a system administrator wrote
         if (!Yii::$app->user->isAdmin()) {
-            $this->content = str_ireplace(
-                ['<script>', '</script>'],
-                [' - script-allowed-for-sys-admin-only - ', ' - /script-allowed-for-sys-admin-only - '],
-                $this->content,
-            );
+            foreach (['content', 'contentGuests'] as $attribute) {
+                if (static::normalize($this->$attribute) !== static::normalize($this->settingsManager->get($attribute))) {
+                    $this->$attribute = HtmlPurifier::process((string)$this->$attribute);
+                }
+            }
         }
 
         $this->settingsManager->set('enabled', $this->enabled);
@@ -84,5 +87,10 @@ class Configuration extends Model
         $this->settingsManager->set('contentGuests', trim((string) $this->contentGuests));
 
         return true;
+    }
+
+    private static function normalize(mixed $content): string
+    {
+        return trim(str_replace("\r\n", "\n", (string)$content));
     }
 }

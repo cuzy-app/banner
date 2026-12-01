@@ -62,7 +62,8 @@ $module = Yii::$app->getModule('banner');
         <?= $form->field($model, 'content')->widget(CodeMirrorInputWidget::class) ?>
         <?= $form->field($model, 'contentGuests')->widget(CodeMirrorInputWidget::class) ?>
 
-        <?php $example = '<style>
+        <?php if (Yii::$app->user->isAdmin()): ?>
+            <?php $example = '<style>
     :root {
         --hh-banner-height: 60px; /** default 40px */
         --hh-banner-font-color: var(--hh-text-color-contrast); /** default var(--hh-text-color-contrast) */
@@ -70,14 +71,20 @@ $module = Yii::$app->getModule('banner');
     }
 </style>'; ?>
 
-        <?= Yii::t('BannerModule.config', 'Examples of CSS values that can be overwritten:') ?>
-        <br>
-        <div>
-            <code>
-                <?= nl2br(str_replace(' ', '&nbsp;', Html::encode($example))) ?>
-            </code>
-        </div>
-        <br>
+            <?= Yii::t('BannerModule.config', 'Examples of CSS values that can be overwritten:') ?>
+            <br>
+            <div>
+                <code>
+                    <?= nl2br(str_replace(' ', '&nbsp;', Html::encode($example))) ?>
+                </code>
+            </div>
+            <br>
+        <?php else: ?>
+            <div class="form-text">
+                <?= Yii::t('BannerModule.config', 'Scripts and styles are reserved to system administrators: they are removed from the content you save.') ?>
+            </div>
+            <br>
+        <?php endif; ?>
 
         <?= Button::save()->submit() ?>
         <?php ActiveForm::end(); ?>
