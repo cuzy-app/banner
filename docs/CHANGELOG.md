@@ -1,8 +1,8 @@
 Changelog
 =========
 
-1.3.2 (Unreleased)
-------------------
+1.3.2 (December 1, 2026)
+------------------------
 - Fix: Banner content saved by non-system administrators (with the "Manage settings" permission) is now purified (scripts and event handlers are removed), also for logged-out visitors. The content is purified when it is saved: a banner saved by a non-system administrator before this update is only cleaned when it is edited again, so system administrators should check the banners and save them again
 - Fix: Reviewed French, German, Spanish, Portuguese, Brazilian Portuguese, Italian and Dutch translations (wrong meanings, HumHub terminology, consistent wording and form of address); Traditional Chinese is now actually in Traditional Chinese and Norwegian Nynorsk in Nynorsk (they were copies of Simplified Chinese and Bokmål)
 
