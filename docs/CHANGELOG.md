@@ -1,6 +1,12 @@
 Changelog
 =========
 
+2.0.0 (Unreleased)
+------------------
+- Enh: Compatibility with HumHub 1.20: the banner is placed above the new top bars (the second top bar's height follows `--hh-topbar-height`), sizes in rem (the default banner height `2.5rem` is unchanged at the default font size), the configuration page uses a content card, the close button has an accessible label
+- Chg: Minimum HumHub version is 1.20
+- Enh: The text of a long banner does not scroll when the user or the system asks for reduced motion (HumHub 1.20 appearance setting)
+
 1.3.2 (December 1, 2026)
 ------------------------
 - Fix: Banner content saved by non-system administrators (with the "Manage settings" permission) is now purified (scripts and event handlers are removed), also for logged-out visitors. The content is purified when it is saved: a banner saved by a non-system administrator before this update is only cleaned when it is edited again, so system administrators should check the banners and save them again

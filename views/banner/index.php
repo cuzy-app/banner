@@ -21,7 +21,8 @@ use yii\helpers\Url;
     <?php if ($closeButton): ?>
         <button id="banner-close" type="button"
                 data-action-click="banner.close"
-                data-action-url="<?= Url::to(['/banner/banner/close']) ?>">×</button>
+                data-action-url="<?= Url::to(['/banner/banner/close']) ?>"
+                aria-label="<?= Yii::t('base', 'Close') ?>">×</button>
     <?php endif; ?>
     <div id="banner-container">
         <div id="banner-content">

@@ -1,8 +1,8 @@
 :root {
-    --hh-banner-height: 40px;
+    --hh-banner-height: 2.5rem;
     --hh-banner-font-color: var(--hh-info-contrast);
     --hh-banner-bg-color: var(--bs-info);
-    --hh-banner-close-size: 40px;
+    --hh-banner-close-size: 2.5rem;
 }
 
 #banner {
@@ -43,7 +43,7 @@
     background-color: var(--hh-banner-bg-color);
     color: var(--hh-banner-font-color);
     opacity: 0.7;
-    font-size: 21px;
+    font-size: 1.3125rem;
     font-weight: 700;
     line-height: 1;
     transition: opacity 0.15s ease-in-out;
@@ -82,19 +82,30 @@
     background: linear-gradient(to right, transparent, var(--hh-banner-bg-color));
 }
 
+/* Reduced motion (the user's appearance setting first, the system setting otherwise): no scrolling text. The core
+   shortens every animation to 0.01ms then, which would make the infinite scrolling flicker */
+:root[data-hh-motion="reduce"] #banner.scrolling #banner-content {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root:not([data-hh-motion]) #banner.scrolling #banner-content {
+        animation: none;
+    }
+}
+
 @keyframes scroll-text {
     0% { transform: translateX(15%); }
     100% { transform: translateX(-50%); }
 }
 
 @media screen and (max-width: 430px) {
-    #banner,
     #banner button {
-        font-size: 14px !important;
+        font-size: .875rem;
     }
 
     :root {
-        --hh-banner-close-size: 32px;
+        --hh-banner-close-size: 2rem;
     }
 }
 
@@ -113,7 +124,7 @@ body {
     top: var(--hh-banner-height);
 }
 #topbar-second {
-    top: calc(var(--hh-banner-height) + 50px);
+    top: calc(var(--hh-banner-height) + var(--hh-topbar-height));
 }
 
 @media (max-width: 570px) {

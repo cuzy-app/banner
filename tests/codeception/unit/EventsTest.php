@@ -2,8 +2,8 @@
 
 /**
  * Banner
- * @link [REDACTED:CUZY_SEO_SITE]
- * @license [REDACTED:CUZY_SEO_SITE]/cuzy-license
+ * @link https://www.cuzy.app
+ * @license https://www.cuzy.app/cuzy-license
  * @author [Marc FARRE](https://marc.fun)
  */
 
@@ -11,7 +11,6 @@ namespace humhub\modules\banner\tests\codeception\unit;
 
 use humhub\components\View;
 use humhub\modules\banner\Events;
-use humhub\modules\web\security\helpers\Security;
 use Yii;
 use yii\base\Event;
 
@@ -134,12 +133,14 @@ class EventsTest extends BannerTestCase
     {
         $this->setBannerSettings(['enabled' => true, 'content' => '<p>Hi</p><SCRIPT>window.x = 1;</SCRIPT><script src="/a.js"></script>']);
         $this->becomeUser('User1');
-        Security::setNonce('abc123');
+        // The nonce of the response (set as Response::getNonce() would from the session)
+        $setNonce = fn(?string $nonce) => (fn() => $this->nonce = $nonce)->call(Yii::$app->response);
+        $setNonce('abc123');
 
         try {
             $output = $this->render();
         } finally {
-            Security::setNonce(null);
+            $setNonce(null);
         }
 
         $this->assertStringContainsString('<script nonce="abc123">window.x = 1;', $output);

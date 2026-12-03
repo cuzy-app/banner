@@ -32,7 +32,7 @@ class Module extends \humhub\components\Module
     /**
      * @var string defines the icon
      */
-    public $icon = 'exclamation-triangle';
+    public $icon = 'alert-triangle';
 
     private ?Configuration $_configuration = null;
 
