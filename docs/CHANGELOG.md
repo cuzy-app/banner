@@ -1,7 +1,7 @@
 Changelog
 =========
 
-2.0.0 (Unreleased)
+1.4.0 (Unreleased)
 ------------------
 - Enh: Compatibility with HumHub 1.20: the banner is placed above the new top bars (the second top bar's height follows `--hh-topbar-height`), sizes in rem (the default banner height `2.5rem` is unchanged at the default font size), the configuration page uses a content card, the close button has an accessible label
 - Chg: Minimum HumHub version is 1.20
