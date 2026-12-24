@@ -3,9 +3,10 @@ Changelog
 
 1.4.0 (Unreleased)
 ------------------
-- Enh: Compatibility with HumHub 1.20: the banner is placed above the new top bars (the second top bar's height follows `--hh-topbar-height`), sizes in rem (the default banner height `2.5rem` is unchanged at the default font size), the configuration page uses a content card, the close button has an accessible label
-- Chg: Minimum HumHub version is 1.20
-- Enh: The text of a long banner does not scroll when the user or the system asks for reduced motion (HumHub 1.20 appearance setting)
+- Chg: Requires HumHub 1.20
+- Enh: HumHub 1.20 look: the banner sits above the new top bars, sizes in rem, the settings in a content card
+- Enh: A long banner text no longer scrolls when the user or the system asks for reduced motion
+- Fix: Screen readers name the banner's close button
 
 1.3.2 (December 1, 2026)
 ------------------------

@@ -10,6 +10,8 @@ The HTML code can be customized in the module configuration or programmatically 
 
 An optional close button can be enabled: once closed, the banner stays hidden for the rest of the user session.
 
+A text too long for the screen scrolls, except for users who ask for reduced motion.
+
 Compatible with the HumHub, Enterprise and Clean themes.
 
 ## Pricing
